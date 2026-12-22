@@ -71,6 +71,7 @@ pub extern "c" fn g_signal_connect_data(?*anyopaque, [*:0]const u8, ?*const fn (
 pub extern "c" fn g_timeout_add(c_uint, ?*const fn (?*anyopaque) callconv(.c) gboolean, ?*anyopaque) c_uint;
 pub extern "c" fn gdk_pixbuf_get_from_window(?*anyopaque, c_int, c_int, c_int, c_int) ?*anyopaque;
 pub extern "c" fn gdk_pixbuf_save(?*anyopaque, [*:0]const u8, [*:0]const u8, ?*anyopaque, ...) gboolean;
+pub extern "c" fn gdk_pixbuf_save_utf8(?*anyopaque, [*:0]const u8, [*:0]const u8, ?*anyopaque, ...) gboolean;
 pub extern "c" fn gtk_box_new(c_int, c_int) ?*GtkWidget;
 pub extern "c" fn gtk_box_pack_start(?*anyopaque, ?*GtkWidget, gboolean, gboolean, c_uint) void;
 pub extern "c" fn gtk_button_new_with_label([*:0]const u8) ?*GtkWidget;

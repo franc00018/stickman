@@ -96,6 +96,24 @@ If Homebrew reports that the Xcode Command Line Tools are missing, run `xcode-se
 
 To package a source checkout on Apple silicon, install Zig **0.16.0**, `pkgconf`, and the dependencies above, then run `tools/package-macos.sh VERSION`. The script builds the current Git commit.
 
+## Run on Windows
+
+Windows builds use the GTK 3 MinGW runtime. Install Zig **0.16.0** and the `mingw-w64-x86_64-gtk3` MSYS2 package, then build from an MSYS2 or Windows shell:
+
+```sh
+zig build -Dtarget=x86_64-windows-gnu \
+  -Dgtk-prefix=C:/msys64/mingw64 -Doptimize=ReleaseSafe
+```
+
+The executable is `zig-out/bin/stick-man.exe`. To make a deterministic release ZIP from the current Git commit, run:
+
+```sh
+tools/package-windows.sh 0.3.0 C:/msys64/mingw64
+```
+
+The script requires Zig 0.16.0, includes the GTK runtime DLLs and data files, and writes the ZIP and `SHA256SUMS-windows` under `dist/0.3.0`.
+The GTK prefix is an input to the build; archive the MSYS2 prefix or reuse the same MSYS2 package snapshot for byte-identical rebuilds.
+
 ## Make a figure
 
 ![Stick Man’s viewport with two colored objects, height and width handles on the selected point, and the Point inspector](assets/editor.png)

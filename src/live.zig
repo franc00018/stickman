@@ -3,6 +3,7 @@
 //! GTK services nonblocking sockets on its own thread, where document edits
 //! are serialized with user gestures and undo.
 const std = @import("std");
+const builtin = @import("builtin");
 const c = @import("c.zig").api;
 const edits = @import("edits.zig");
 const Document = @import("core").document.Document;
@@ -52,7 +53,7 @@ pub const Server = struct {
     generation: u64 = 0,
 
     pub fn init(a: std.mem.Allocator, io: std.Io) !Server {
-        const directory = try std.fmt.allocPrintSentinel(a, "/tmp/stick-man-live-{d}-XXXXXX", .{std.c.getuid()}, 0);
+        const directory = try std.fmt.allocPrintSentinel(a, "/tmp/stick-man-live-{d}-XXXXXX", .{if (builtin.os.tag == .windows) @as(u32, 0) else std.c.getuid()}, 0);
         errdefer a.free(directory);
         if (c.g_mkdtemp(directory.ptr) == null) return error.LiveDirectoryFailed;
         errdefer std.Io.Dir.deleteDirAbsolute(io, directory) catch {};

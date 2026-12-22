@@ -2335,7 +2335,7 @@ fn captureTick(_: ?*anyopaque) callconv(.c) c.gboolean {
             return 0;
         };
         defer app.a.free(path);
-        if (c.gdk_pixbuf_save(pixbuf, path, "png", null, @as(?*anyopaque, null)) == 0) app.smoke_failed = true;
+        if ((if (@import("builtin").os.tag == .windows) c.gdk_pixbuf_save_utf8(pixbuf, path, "png", null, @as(?*anyopaque, null)) else c.gdk_pixbuf_save(pixbuf, path, "png", null, @as(?*anyopaque, null))) == 0) app.smoke_failed = true;
         c.g_object_unref(pixbuf);
     } else app.smoke_failed = true;
     c.gtk_widget_destroy(app.window);
